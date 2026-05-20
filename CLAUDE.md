@@ -44,5 +44,4 @@ Admin routes are gated by membership in the `ADMIN_EMAILS` env var (comma-separa
 
 ## Gotchas
 
-- **Not a git repo yet.** No `.git/` directory. `git status` will fail until `git init` is run.
 - `npm run lint` only catches lint issues. `npm run build` is what catches TypeScript errors — run it before claiming a TS-touching change works.
