@@ -69,3 +69,49 @@ export interface LeaderboardEntry {
   total_predictions: number;
   position: number;
 }
+
+export interface PrizeSplit {
+  first: number;
+  second: number;
+  third: number;
+}
+
+export interface League {
+  id: string;
+  name: string;
+  description: string | null;
+  owner_id: string;
+  invite_code: string;
+  is_public: boolean;
+  entry_fee_cents: number;
+  currency: string;
+  prize_split: PrizeSplit;
+  max_members: number | null;
+  status: "active" | "closed" | "archived";
+  logo_url: string | null;
+  primary_color: string | null;
+  accent_color: string | null;
+  created_at: string;
+}
+
+export interface LeagueMember {
+  id: string;
+  league_id: string;
+  user_id: string;
+  role: "owner" | "member";
+  paid: boolean;
+  joined_at: string;
+}
+
+export interface LeagueLeaderboardEntry {
+  user_id: string;
+  username: string;
+  avatar_url: string | null;
+  country_code: string | null;
+  total_points: number;
+  exact_results: number;
+  correct_winners: number;
+  current_streak: number;
+  best_streak: number;
+  position: number;
+}

@@ -15,6 +15,7 @@ Plataforma social de predicciones del Mundial 2026 (USA · Canadá · México). 
 - **Dashboard** con stats, evolución de puntos (Recharts), próximos partidos y top jugadores
 - **Predicciones** con bloqueo automático 5 min antes del partido (DB trigger)
 - **Ranking en vivo** con podio + tabla completa
+- **Ligas privadas (grupos cerrados)** con código de invitación, ranking y pozo propios por grupo — predices una vez y compites en todas tus ligas
 - **Panel admin** para crear partidos, editar resultados y aprobar pagos
 - **Cálculo automático de puntos** (función SQL) cuando un partido pasa a `finished`
 - **Bonus por rachas** (3 seguidos = +5, 5 seguidos = +10)
@@ -41,7 +42,10 @@ npm install
    - `service_role secret` → `SUPABASE_SERVICE_ROLE_KEY`
 3. Ve a **SQL Editor** y ejecuta en orden:
    - `supabase/migrations/001_initial_schema.sql`
-   - `supabase/migrations/002_seed_world_cup_2026.sql` (opcional, datos de muestra)
+   - `supabase/migrations/003_private_leagues.sql` (ligas privadas / grupos cerrados)
+   - `supabase/migrations/004_seed_calendar_2026.sql` (calendario oficial: 104 partidos reales)
+
+   > Nota: la migración `002_seed_world_cup_2026.sql` es solo un seed de **demo** con pocos partidos. **Si ejecutas la 004 NO ejecutes la 002** — la 004 carga el calendario real completo y reemplaza cualquier partido demo. Verifica los equipos/grupos contra fifa.com antes del go-live y ajústalos desde el panel admin si fuera necesario.
 
 ### 3. Configurar Google OAuth (opcional)
 

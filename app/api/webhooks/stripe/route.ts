@@ -25,12 +25,28 @@ export async function POST(req: Request) {
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
     const userId = session.metadata?.user_id;
+    const leagueId = session.metadata?.league_id;
 
     if (userId && session.payment_status === "paid") {
-      // Marcar usuario como pagado
-      await admin.from("users").update({ paid: true }).eq("id", userId);
+      if (leagueId) {
+        // Pago de LIGA privada → marcar membresía como pagada
+        await admin
+          .from("league_members")
+          .upsert(
+            {
+              league_id: leagueId,
+              user_id: userId,
+              paid: true,
+              role: "member",
+            },
+            { onConflict: "league_id,user_id" }
+          );
+      } else {
+        // Pago GLOBAL → marcar usuario como pagado
+        await admin.from("users").update({ paid: true }).eq("id", userId);
+      }
 
-      // Actualizar el pago
+      // Actualizar el registro de pago (sirve para ambos casos)
       await admin
         .from("payments")
         .update({
