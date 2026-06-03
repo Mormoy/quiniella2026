@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiniela Mundialera · Plan de Proyecto & Go-Live 1 de Junio</title>
+<style>
+  :root{
+    --midnight:#0A1428; --midnight2:#06101F; --card:#0F1A2D;
+    --gold:#FFD93D; --gold2:#F5C518; --neon:#39FF14; --neon2:#22D604;
+    --white:#ffffff; --muted:#8A99B5; --line:rgba(255,255,255,.08);
+    --red:#ff5a5a; --blue:#3B82F6; --purple:#A78BFA; --orange:#FB923C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:
+      radial-gradient(ellipse at top,rgba(57,255,20,.06) 0%,transparent 50%),
+      radial-gradient(ellipse at bottom,rgba(255,217,61,.05) 0%,transparent 50%),
+      linear-gradient(180deg,#06101F 0%,#0A1428 100%);
+    background-attachment:fixed;color:var(--white);min-height:100vh;padding-bottom:60px;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .display{font-family:'Bebas Neue','Arial Narrow',sans-serif;letter-spacing:.02em;font-weight:800}
+
+  header{padding:48px 0 32px;text-align:center;position:relative;overflow:hidden}
+  .pitch{position:absolute;inset:0;background-image:
+    linear-gradient(rgba(57,255,20,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(57,255,20,.04) 1px,transparent 1px);
+    background-size:50px 50px;opacity:.5;pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,217,61,.3);
+    background:rgba(255,217,61,.1);color:var(--gold);padding:6px 16px;border-radius:999px;
+    font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin-bottom:18px}
+  h1{font-size:clamp(38px,7vw,72px);line-height:.95;font-weight:900;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(135deg,#FFD93D,#F5C518,#C99A0E);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin-top:14px;font-size:16px}
+
+  .countdown{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;max-width:780px;margin:32px auto 0}
+  .cd-card{border:1px solid var(--line);background:rgba(255,255,255,.03);backdrop-filter:blur(12px);
+    border-radius:18px;padding:20px}
+  .cd-card.ready{border-color:rgba(167,139,250,.35)}
+  .cd-card.live{border-color:rgba(57,255,20,.3)}
+  .cd-card.cup{border-color:rgba(255,217,61,.3)}
+  .cd-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .cd-num{font-size:40px;line-height:1;margin-top:8px}
+  .cd-card.ready .cd-num{color:var(--purple)}
+  .cd-card.live .cd-num{color:var(--neon)}
+  .cd-card.cup .cd-num{color:var(--gold)}
+  .cd-date{font-size:12px;color:var(--muted);margin-top:6px}
+
+  section{padding:40px 0}
+  .section-title{font-size:clamp(26px,4vw,38px);margin-bottom:6px}
+  .section-desc{color:var(--muted);margin-bottom:26px;font-size:15px}
+
+  .alert{border:1px solid rgba(167,139,250,.3);background:rgba(167,139,250,.08);border-radius:18px;
+    padding:22px 24px;display:flex;gap:16px;align-items:flex-start}
+  .alert .ico{font-size:28px;flex-shrink:0}
+  .alert h4{font-size:18px;margin-bottom:6px;color:var(--purple)}
+  .alert p{color:var(--muted);font-size:14px;line-height:1.6}
+  .alert b{color:#fff}
+
+  .progress-shell{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:20px;padding:26px;margin-top:24px}
+  .pbar{height:18px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;position:relative}
+  .pfill{height:100%;border-radius:999px;background:linear-gradient(90deg,#39FF14,#22D604);width:8%;
+    box-shadow:0 0 20px rgba(57,255,20,.4);transition:width 1.2s ease}
+  .pmeta{display:flex;justify-content:space-between;margin-top:14px;font-size:14px;color:var(--muted)}
+  .pmeta b{color:var(--white)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .panel{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:20px;padding:24px}
+  .panel.done{border-color:rgba(57,255,20,.2)}
+  .panel.todo{border-color:rgba(255,217,61,.2)}
+  .panel h3{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .dot.g{background:var(--neon);box-shadow:0 0 10px var(--neon)}
+  .dot.y{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  ul.list{list-style:none}
+  ul.list li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:flex-start}
+  ul.list li:last-child{border-bottom:none}
+  .check{flex-shrink:0;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+  .check.g{background:rgba(57,255,20,.15);color:var(--neon);border:1px solid rgba(57,255,20,.3)}
+  .check.y{background:rgba(255,217,61,.12);color:var(--gold);border:1px solid rgba(255,217,61,.3)}
+  li .li-sub{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+
+  .timeline{position:relative;margin-top:10px}
+  .timeline::before{content:"";position:absolute;left:26px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,var(--neon),var(--gold),var(--purple))}
+  .tl-item{position:relative;padding:0 0 22px 70px;min-height:54px}
+  .tl-node{position:absolute;left:14px;top:0;width:26px;height:26px;border-radius:50%;
+    background:var(--midnight);border:2px solid var(--gold);display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:var(--gold);z-index:2}
+  .tl-item.f1 .tl-node{border-color:var(--neon);color:var(--neon)}
+  .tl-item.f2 .tl-node{border-color:var(--gold);color:var(--gold)}
+  .tl-item.f3 .tl-node{border-color:var(--purple);color:var(--purple)}
+  .tl-item.golive .tl-node{background:var(--purple);border-color:var(--purple);color:#fff;
+    box-shadow:0 0 24px rgba(167,139,250,.6);animation:pulse 2s infinite}
+  .tl-item.cup .tl-node{background:var(--gold);border-color:var(--gold);color:var(--midnight);
+    box-shadow:0 0 24px rgba(255,217,61,.6)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 18px rgba(167,139,250,.5)}50%{box-shadow:0 0 36px rgba(167,139,250,.9)}}
+  .tl-card{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:14px;padding:14px 16px}
+  .tl-item.golive .tl-card{border-color:var(--purple);background:rgba(167,139,250,.08)}
+  .tl-item.cup .tl-card{border-color:rgba(255,217,61,.3);background:rgba(255,217,61,.07)}
+  .tl-date{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+  .tl-title{font-size:16px;font-weight:700}
+  .tl-desc{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .tags{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+  .tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;
+    padding:3px 8px;border-radius:999px;font-weight:700}
+  .tag.dev{background:rgba(57,255,20,.12);color:var(--neon)}
+  .tag.cfg{background:rgba(255,217,61,.12);color:var(--gold)}
+  .tag.go{background:rgba(167,139,250,.15);color:var(--purple)}
+  .tag.time{background:rgba(251,146,60,.15);color:var(--orange)}
+
+  .keydates{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kd{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:16px;padding:18px;text-align:center}
+  .kd .kd-emoji{font-size:26px}
+  .kd .kd-date{font-size:22px;margin-top:6px}
+  .kd.start .kd-date{color:var(--neon)}
+  .kd.ready .kd-date{color:var(--purple)}
+  .kd.sell .kd-date{color:var(--gold)}
+  .kd.cup .kd-date{color:#fff}
+  .kd .kd-label{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;padding-top:30px;border-top:1px solid var(--line);margin-top:20px}
+
+  @media(max-width:720px){
+    .countdown,.cols,.keydates{grid-template-columns:1fr}
+    .tl-item{padding-left:60px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="pitch"></div>
+  <div class="wrap" style="position:relative">
+    <div class="badge">⚡ Plan acelerado · Listo el 1 de junio</div>
+    <h1>QUINIELA <span class="grad">MUNDIALERA</span></h1>
+    <p class="sub">7 sesiones · del 25 al 31 de mayo · luego 10 días para vender antes del Mundial</p>
+
+    <div class="countdown">
+      <div class="cd-card ready">
+        <div class="cd-label">✅ Listo para vender</div>
+        <div class="cd-num display" id="cd-ready">--</div>
+        <div class="cd-date">Lunes 1 de junio</div>
+      </div>
+      <div class="cd-card live">
+        <div class="cd-label">📣 Ventana de venta</div>
+        <div class="cd-num display">10 días</div>
+        <div class="cd-date">1 al 10 de junio</div>
+      </div>
+      <div class="cd-card cup">
+        <div class="cd-label">🏆 Inicia el Mundial</div>
+        <div class="cd-num display" id="cd-cup">--</div>
+        <div class="cd-date">Jueves 11 de junio</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- WHY -->
+<section class="wrap" style="padding-top:10px">
+  <div class="alert">
+    <div class="ico">💡</div>
+    <div>
+      <h4>Por qué el 1 de junio es la fecha correcta</h4>
+      <p>La gente <b>no compra de un día para otro</b>. Lanzar el 1 de junio deja <b>10 días completos</b> para difundir, invitar amigos y recibir inscripciones antes del primer partido. El reto: comprimir <b>12 sesiones en 7</b>. Es posible porque el desarrollo ya está 100% terminado — solo queda configurar, cargar datos y publicar.</p>
+    </div>
+  </div>
+
+  <div class="progress-shell">
+    <h2 class="display section-title">Progreso general</h2>
+    <p class="section-desc"><b style="color:#fff">Desarrollo: 100% listo.</b> Faltan configuración, datos reales y deploy.</p>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    <div class="pmeta">
+      <span><b id="pct">50%</b> completado</span>
+      <span><b>7</b> sesiones de trabajo restantes</span>
+    </div>
+  </div>
+</section>
+
+<!-- DONE vs TODO -->
+<section class="wrap">
+  <div class="cols">
+    <div class="panel done">
+      <h3><span class="dot g"></span> Lo que YA tenemos listo</h3>
+      <ul class="list">
+        <li><span class="check g">✓</span><div>Landing page premium (6 secciones)<span class="li-sub">Hero, cómo funciona, puntos, ranking, premios, CTA</span></div></li>
+        <li><span class="check g">✓</span><div>Autenticación (Google + email)<span class="li-sub">Login, registro, perfiles</span></div></li>
+        <li><span class="check g">✓</span><div>Base de datos Supabase completa<span class="li-sub">5 tablas + RLS + triggers</span></div></li>
+        <li><span class="check g">✓</span><div>Cálculo de puntos automático<span class="li-sub">Exacto, ganador, rachas, x2 finales</span></div></li>
+        <li><span class="check g">✓</span><div>Bloqueo de predicciones 5 min antes<span class="li-sub">A nivel de base de datos</span></div></li>
+        <li><span class="check g">✓</span><div>Dashboard con gráficos<span class="li-sub">Stats, evolución, top jugadores</span></div></li>
+        <li><span class="check g">✓</span><div>Predicciones + Ranking en vivo<span class="li-sub">Marcadores editables, podio</span></div></li>
+        <li><span class="check g">✓</span><div>Panel admin completo<span class="li-sub">Partidos, usuarios, pagos</span></div></li>
+        <li><span class="check g">✓</span><div>Integración Stripe<span class="li-sub">Checkout + webhook</span></div></li>
+        <li><span class="check g">✓</span><div>Código en GitHub + documentación<span class="li-sub">Mormoy/quiniella2026</span></div></li>
+      </ul>
+    </div>
+
+    <div class="panel todo">
+      <h3><span class="dot y"></span> Lo que FALTA (en 7 sesiones)</h3>
+      <ul class="list">
+        <li><span class="check y">1</span><div>Git limpio + build local + Supabase<span class="li-sub">Sesión 1 · ~1.5h</span></div></li>
+        <li><span class="check y">2</span><div>Variables de entorno + correr local<span class="li-sub">Sesión 2 · ~1h</span></div></li>
+        <li><span class="check y">3</span><div>Google OAuth + Stripe test<span class="li-sub">Sesión 3 · ~1.5h</span></div></li>
+        <li><span class="check y">4</span><div>Cargar calendario real del Mundial<span class="li-sub">Sesión 4 · ~1h (con seed SQL que te genero)</span></div></li>
+        <li><span class="check y">5</span><div>Deploy en Vercel + URLs producción<span class="li-sub">Sesión 5 · ~1.5h</span></div></li>
+        <li><span class="check y">6</span><div>QA end-to-end en producción + móvil<span class="li-sub">Sesión 6 · ~1h</span></div></li>
+        <li><span class="check y">7</span><div>Soft launch beta + material de venta<span class="li-sub">Sesión 7 · ~1h</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="wrap">
+  <h2 class="display section-title">Hoja de ruta acelerada</h2>
+  <p class="section-desc">Del 25 al 31 de mayo. Las sesiones marcadas con ⏱ 1.5h piden media hora extra.</p>
+
+  <div class="timeline">
+
+    <div class="tl-item f1">
+      <div class="tl-node">1</div>
+      <div class="tl-card">
+        <div class="tl-date">Lun 25 May</div>
+        <div class="tl-title">Fundación técnica</div>
+        <div class="tl-desc">Limpiar Git (master→main), npm install, verificar build, crear proyecto Supabase y ejecutar las 2 migraciones SQL.</div>
+        <div class="tags"><span class="tag cfg">Config</span><span class="tag time">⏱ 1.5h</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item f1">
+      <div class="tl-node">2</div>
+      <div class="tl-card">
+        <div class="tl-date">Mar 26 May</div>
+        <div class="tl-title">Conectar y correr local</div>
+        <div class="tl-desc">Crear .env.local, levantar el servidor, registrar tu cuenta y hacerte admin. Ver la app funcionando.</div>
+        <div class="tags"><span class="tag cfg">Config</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item f1">
+      <div class="tl-node">3</div>
+      <div class="tl-card">
+        <div class="tl-date">Mié 27 May</div>
+        <div class="tl-title">Login Google + Pagos Stripe</div>
+        <div class="tl-desc">Activar Google OAuth, conectar Stripe en modo test y probar el flujo de pago con tarjeta de prueba.</div>
+        <div class="tags"><span class="tag cfg">Config</span><span class="tag time">⏱ 1.5h</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item f2">
+      <div class="tl-node">4</div>
+      <div class="tl-card">
+        <div class="tl-date">Jue 28 May</div>
+        <div class="tl-title">Cargar calendario real del Mundial</div>
+        <div class="tl-desc">Importar los partidos oficiales con fechas, sedes y banderas usando el seed SQL que te genero. Definir el monto de inscripción.</div>
+        <div class="tags"><span class="tag dev">Datos</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item f3">
+      <div class="tl-node">5</div>
+      <div class="tl-card">
+        <div class="tl-date">Vie 29 May</div>
+        <div class="tl-title">Deploy en Vercel + producción</div>
+        <div class="tl-desc">Publicar en Vercel con las variables de entorno y conectar Supabase, Stripe y OAuth a la URL real.</div>
+        <div class="tags"><span class="tag go">Deploy</span><span class="tag time">⏱ 1.5h</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item f3">
+      <div class="tl-node">6</div>
+      <div class="tl-card">
+        <div class="tl-date">Sáb 30 May</div>
+        <div class="tl-title">QA en producción + móvil</div>
+        <div class="tl-desc">Flujo completo ya en vivo: registro → pago → predicción → resultado → puntos. Revisar que se vea bien en el celular.</div>
+        <div class="tags"><span class="tag dev">QA</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item f3">
+      <div class="tl-node">7</div>
+      <div class="tl-card">
+        <div class="tl-date">Dom 31 May</div>
+        <div class="tl-title">Soft launch + material de venta</div>
+        <div class="tl-desc">Invitar 5–10 amigos beta, corregir lo crítico y preparar el kit de difusión: link, mensaje de WhatsApp e imagen.</div>
+        <div class="tags"><span class="tag go">Launch</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item golive">
+      <div class="tl-node">🚀</div>
+      <div class="tl-card">
+        <div class="tl-date">Lun 1 Jun</div>
+        <div class="tl-title">✅ LISTO PARA VENDER</div>
+        <div class="tl-desc">Plataforma pública y estable. Arranca la campaña de difusión e inscripciones.</div>
+        <div class="tags"><span class="tag go">Lanzamiento</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item golive">
+      <div class="tl-node">📣</div>
+      <div class="tl-card">
+        <div class="tl-date">1 – 10 Jun</div>
+        <div class="tl-title">Ventana de venta (10 días)</div>
+        <div class="tl-desc">Difundir, invitar, dar seguimiento a inscripciones y resolver dudas. Aquí se construye el pozo.</div>
+        <div class="tags"><span class="tag go">Marketing</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item cup">
+      <div class="tl-node">⚽</div>
+      <div class="tl-card">
+        <div class="tl-date">Jue 11 Jun</div>
+        <div class="tl-title">🏆 ¡Arranca el Mundial 2026!</div>
+        <div class="tl-desc">Primer partido. Cierran las inscripciones del primer partido y empieza la competencia.</div>
+        <div class="tags"><span class="tag dev">Mundial</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- KEY DATES -->
+<section class="wrap">
+  <h2 class="display section-title">Fechas clave</h2>
+  <div class="keydates">
+    <div class="kd start">
+      <div class="kd-emoji">🛠️</div>
+      <div class="kd-date display">25 MAY</div>
+      <div class="kd-label">Arranca el trabajo</div>
+    </div>
+    <div class="kd ready">
+      <div class="kd-emoji">🚀</div>
+      <div class="kd-date display">1 JUN</div>
+      <div class="kd-label">Listo para vender</div>
+    </div>
+    <div class="kd sell">
+      <div class="kd-emoji">📣</div>
+      <div class="kd-date display">1–10 JUN</div>
+      <div class="kd-label">Venta e inscripciones</div>
+    </div>
+    <div class="kd cup">
+      <div class="kd-emoji">⚽</div>
+      <div class="kd-date display">11 JUN</div>
+      <div class="kd-label">Primer partido</div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  Quiniela Mundialera · 2026 — Plan acelerado · 7 sesiones (25–31 may) · Listo: 1 de junio · 10 días de venta
+</footer>
+
+<script>
+  function diffDays(target){
+    const now=new Date(); const t=new Date(target);
+    return Math.max(0, Math.ceil((t-now)/(1000*60*60*24)));
+  }
+  document.getElementById('cd-ready').textContent = diffDays('2026-06-01T00:00:00')+' días';
+  document.getElementById('cd-cup').textContent = diffDays('2026-06-11T00:00:00')+' días';
+  setTimeout(()=>{ document.getElementById('pfill').style.width='50%'; },300);
+</script>
+</body>
+</html>

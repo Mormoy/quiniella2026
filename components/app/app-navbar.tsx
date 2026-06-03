@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 const nav = [
   { label: "Dashboard", href: "/dashboard" },
   { label: "Predicciones", href: "/predicciones" },
+  { label: "Mis Ligas", href: "/ligas" },
   { label: "Ranking", href: "/ranking" },
 ];
 

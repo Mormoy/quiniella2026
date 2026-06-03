@@ -14,7 +14,15 @@ export default async function PredictionsPage() {
     .select("paid")
     .eq("id", user.id)
     .single();
-  if (!profile?.paid) redirect("/pago");
+
+  // Acceso: liga global pagada O miembro pagado de alguna liga privada
+  const { count: paidLeagues } = await supabase
+    .from("league_members")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", user.id)
+    .eq("paid", true);
+
+  if (!profile?.paid && !paidLeagues) redirect("/ligas");
 
   // Cargar partidos próximos y en curso
   const { data: matches } = await supabase

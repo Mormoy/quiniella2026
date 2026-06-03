@@ -55,10 +55,10 @@ export function RegisterForm() {
     if (data.session) {
       toast({
         variant: "success",
-        title: "¡Bienvenido a la liga!",
-        description: "Ahora completa tu inscripción",
+        title: "¡Bienvenido!",
+        description: "Crea tu liga o únete con un código",
       });
-      router.push("/pago");
+      router.push("/ligas");
       router.refresh();
     } else {
       toast({
@@ -72,7 +72,7 @@ export function RegisterForm() {
 
   return (
     <div className="mt-8 space-y-4">
-      <GoogleButton next="/pago" />
+      <GoogleButton next="/ligas" />
 
       <div className="relative my-6">
         <div className="absolute inset-0 flex items-center">

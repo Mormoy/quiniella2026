@@ -13,6 +13,9 @@ export function Footer() {
             </span>
           </div>
           <nav className="flex items-center gap-6 text-xs text-white/50">
+            <Link href="/reglas" className="hover:text-white transition">
+              Reglas
+            </Link>
             <Link href="/terminos" className="hover:text-white transition">
               Términos
             </Link>

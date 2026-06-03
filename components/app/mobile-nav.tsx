@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Target, BarChart3, User, Shield } from "lucide-react";
+import { Home, Target, Users, BarChart3, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const items = [
   { label: "Inicio", href: "/dashboard", icon: Home },
   { label: "Predecir", href: "/predicciones", icon: Target },
+  { label: "Ligas", href: "/ligas", icon: Users },
   { label: "Ranking", href: "/ranking", icon: BarChart3 },
-  { label: "Cuenta", href: "/cuenta", icon: User },
 ];
 
 export function MobileNav({ isAdmin }: { isAdmin?: boolean }) {
@@ -19,7 +19,10 @@ export function MobileNav({ isAdmin }: { isAdmin?: boolean }) {
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-white/10 bg-midnight-300/95 backdrop-blur-xl">
-      <div className="grid grid-cols-5">
+      <div
+        className="grid"
+        style={{ gridTemplateColumns: `repeat(${list.length}, minmax(0, 1fr))` }}
+      >
         {list.map((item) => {
           const active = pathname.startsWith(item.href);
           return (

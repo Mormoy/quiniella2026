@@ -22,7 +22,14 @@ export default async function DashboardPage() {
     .eq("id", user.id)
     .single();
 
-  if (!profile?.paid) redirect("/pago");
+  // Acceso: pagó la liga global O es miembro pagado de alguna liga privada
+  const { count: paidLeagues } = await supabase
+    .from("league_members")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", user.id)
+    .eq("paid", true);
+
+  if (!profile?.paid && !paidLeagues) redirect("/ligas");
 
   // Próximos partidos
   const { data: upcoming } = await supabase
